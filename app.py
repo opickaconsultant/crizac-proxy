@@ -1,5 +1,6 @@
 from flask import Flask, request, jsonify
 import requests
+import os
 
 app = Flask(__name__)
 
@@ -15,7 +16,7 @@ def bitrix_proxy():
     if request.method == "OPTIONS":
         return jsonify({}), 200
     webhook = request.args.get("webhook")
-    method  = request.args.get("method")
+    method = request.args.get("method")
     if not webhook or not method:
         return jsonify({"error": "Missing webhook or method"}), 400
     base = webhook.rstrip("/")
@@ -28,7 +29,8 @@ def bitrix_proxy():
 
 @app.route("/")
 def home():
-    return "CRIZAC Bot Proxy is running ✅"
+    return "CRIZAC Bot Proxy is running OK"
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=10000)
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
